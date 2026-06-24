@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Design tokens. Semantic colors as RGB triplets so Tailwind can apply alpha.
+   Light is the default; `.dark` on <html> swaps the palette. Red is primary.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  --background: 250 250 250;
+  --surface: 255 255 255;
+  --surface-2: 245 245 247;
+  --foreground: 24 24 27;
+  --muted: 113 113 122;
+  --border: 228 228 231;
+  --primary: 220 38 38; /* red-600 */
+  --primary-hover: 185 28 28; /* red-700 */
+  --primary-fg: 255 255 255;
+  --success: 22 163 74;
+  --danger: 220 38 38;
+}
+
+.dark {
+  --background: 9 9 11;
+  --surface: 24 24 27;
+  --surface-2: 39 39 42;
+  --foreground: 244 244 245;
+  --muted: 161 161 170;
+  --border: 39 39 42;
+  --primary: 239 68 68; /* red-500 — a touch brighter on dark */
+  --primary-hover: 220 38 38;
+  --primary-fg: 255 255 255;
+  --success: 34 197 94;
+  --danger: 248 113 113;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply bg-background text-foreground;
+  margin: 0;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface p-6 shadow-sm;
+  }
+
+  .card-tight {
+    @apply rounded-xl border border-border bg-surface p-4 shadow-sm;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium
+           transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-primary-fg hover:bg-primary-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border bg-surface-2 text-foreground hover:bg-border;
+  }
+
+  .btn-ghost {
+    @apply btn text-muted hover:bg-surface-2 hover:text-foreground;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground
+           placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-primary/50;
+  }
+
+  .label {
+    @apply text-xs font-medium uppercase tracking-wide text-muted;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  .stat {
+    @apply rounded-xl border border-border bg-surface-2 px-4 py-3;
+  }
+
+  .divider {
+    @apply border-t border-border;
+  }
+}
+
+/* Subtle scrollbar that respects the theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-border;
+}
